@@ -612,7 +612,7 @@
       <div class="pill-row">
         <span class="pill accent">Mindfactory.de</span>
         <span class="pill green">December 2026</span>
-        <span class="pill">Gamers Nexus &middot; TechPowerUp &middot; Tom's Hardware &middot; ComputerBase</span>
+        <span class="pill">Gamers Nexus &middot; Hardware-Helden &middot; TechPowerUp &middot; Tom's Hardware</span>
       </div>
       <h1>Budget CPU Coolers &amp; 16 GB DDR4 RAM on Mindfactory</h1>
       <p>Independent benchmark picks for the best air coolers under &euro;45 alongside a full price-to-speed breakdown of all 54 single-stick 16 GB DDR4 Desktop DIMMs listed on Mindfactory.de &mdash; including live Midnight-Shopping shipping math.</p>
@@ -762,12 +762,12 @@
             <div class="spec-item"><span>Design</span><strong>Dual-Tower (6 pipes)</strong></div>
             <div class="spec-item"><span>Height</span><strong>155 mm</strong></div>
             <div class="spec-item"><span>RAM Clearance</span><strong>Offset / Adjustable</strong></div>
-            <div class="spec-item"><span>Max Noise</span><strong>34.8 dBA (Pure Wings 3)</strong></div>
+            <div class="spec-item"><span>Noise (Spec)</span><strong>34.8 dBA (Pure Wings 3)</strong></div>
           </div>
           <ul class="bullets">
             <li>Undercuts Thermalright's dual-towers by &euro;3&ndash;4 on Mindfactory (much better DE pricing than US MSRP).</li>
-            <li><strong>TechPowerUp / ComputerBase:</strong> Matches Dark Rock 5; trails Thermalright by ~2&deg;C peak, but wins on smooth, whine-free acoustics.</li>
-            <li>Includes dedicated <strong>AM5 offset mount</strong> for Ryzen hotspot alignment.</li>
+            <li><strong>Hardware-Helden (181W @ 40 dBA):</strong> Hits <strong>73.7&deg;C</strong> (71.5&deg;C max)&mdash;only 2.8&deg;C behind Phantom Spirit 120 SE and slightly ahead of Dark Rock 5 (73.9&deg;C).</li>
+            <li><strong>TechPowerUp:</strong> Smooth, whine-free Pure Wings 3 acoustics across 250&ndash;2,000 RPM, plus dedicated <strong>AM5 offset mount</strong>.</li>
           </ul>
           <div class="card-footer">
             <span style="color:var(--muted);">AM4/AM5 &middot; LGA1700/1851</span>
@@ -784,31 +784,83 @@
 
       <!-- Benchmark Visual Snapshot -->
       <div class="bench-box">
-        <h3 style="margin-bottom:0.2rem;">Benchmark Snapshot: 200W Load (Lower &Delta;T Over Ambient = Better)</h3>
-        <p style="margin:0 0 1rem;color:var(--muted);font-size:0.86rem;">Reference figures from Gamers Nexus 200W standardized testing + Tom's Hardware / Igor's Lab delta between PA120 SE and PS120 SE.</p>
-
-        <div class="bench-row">
-          <div class="bench-label">
-            <span><strong>Thermalright Phantom Spirit 120 SE</strong> (7 heatpipes, ~&euro;39)</span>
-            <span class="num" style="color:var(--green-text);">~51&ndash;52&deg;C &Delta;T max (1&ndash;3&deg;C cooler than PA120 SE)</span>
-          </div>
-          <div class="bench-track"><div class="bench-fill" style="width:74%;background:var(--green);"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.35rem;">
+          <h3 style="margin:0;">Benchmark Snapshot (Lower Temperature = Better)</h3>
+          <span style="font-size:0.8rem;color:var(--muted);">Two standardized benches shown separately so numbers stay strictly apples-to-apples</span>
         </div>
 
-        <div class="bench-row">
-          <div class="bench-label">
-            <span><strong>Thermalright Peerless Assassin 120 SE</strong> (6 heatpipes, ~&euro;38)</span>
-            <span class="num" style="color:var(--accent-text);">~53&deg;C &Delta;T max &middot; ~56&deg;C &Delta;T @ 35 dBA</span>
-          </div>
-          <div class="bench-track"><div class="bench-fill" style="width:78%;background:var(--accent);"></div></div>
-        </div>
+        <div class="grid-2" style="margin-top:0.9rem;">
+          <!-- Bench A: Hardware-Helden 181W -->
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem;">
+            <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent);margin-bottom:0.2rem;">Hardware-Helden.de &middot; i5-13600K @ 181W (20&deg;C ambient)</div>
+            <p style="margin:0 0 0.85rem;font-size:0.82rem;color:var(--muted);">Direct same-bench test including <strong>be quiet! Pure Rock Pro 3</strong> (bars show noise-normalized <strong>40 dB(A)</strong> avg core temp).</p>
 
-        <div class="bench-row">
-          <div class="bench-label">
-            <span><strong>ARCTIC Freezer 36</strong> (Single-tower push-pull, ~&euro;24)</span>
-            <span class="num" style="color:var(--purple-text);">~57&deg;C &Delta;T max (~39 dBA) &middot; ~59&deg;C &Delta;T @ 35 dBA</span>
+            <div class="bench-row">
+              <div class="bench-label">
+                <span><strong>Thermalright Phantom Spirit 120 SE</strong> (~&euro;39)</span>
+                <span class="num" style="color:var(--green-text);">70.9&deg;C @ 40 dBA &middot; 68.0&deg;C max</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:71%;background:var(--green);"></div></div>
+            </div>
+
+            <div class="bench-row">
+              <div class="bench-label">
+                <span><strong>be quiet! Pure Rock Pro 3</strong> (~&euro;35)</span>
+                <span class="num" style="color:var(--accent-text);">73.7&deg;C @ 40 dBA &middot; 71.5&deg;C max</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:76%;background:var(--accent);"></div></div>
+            </div>
+
+            <div class="bench-row">
+              <div class="bench-label">
+                <span><strong>be quiet! Pure Rock 3</strong> (~&euro;24)</span>
+                <span class="num" style="color:var(--purple-text);">75.8&deg;C @ 40 dBA &middot; 74.3&deg;C max</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:81%;background:var(--purple);"></div></div>
+            </div>
+
+            <div class="bench-row" style="margin-bottom:0.2rem;">
+              <div class="bench-label">
+                <span><strong>Endorfy Fera 5 Black</strong> (~&euro;28)</span>
+                <span class="num" style="color:var(--amber-text);">81.9&deg;C @ 40 dBA &middot; 78.8&deg;C max</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:92%;background:var(--amber);"></div></div>
+            </div>
+
+            <p style="margin:0.75rem 0 0;font-size:0.79rem;color:var(--muted);">At 40 dB(A), the <strong>Pure Rock Pro 3</strong> trails Phantom Spirit 120 SE by just <strong>2.8&deg;C</strong> while edging out be quiet!'s pricier Dark Rock 5 (73.9&deg;C) and Noctua NH-D12L (74.4&deg;C).</p>
           </div>
-          <div class="bench-track"><div class="bench-fill" style="width:84%;background:var(--purple);"></div></div>
+
+          <!-- Bench B: Gamers Nexus 200W -->
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem;">
+            <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent);margin-bottom:0.2rem;">Gamers Nexus &middot; 200W Load (&Delta;T Over Ambient)</div>
+            <p style="margin:0 0 0.85rem;font-size:0.82rem;color:var(--muted);">Direct same-bench test comparing <strong>ARCTIC Freezer 36</strong> against Thermalright dual-towers (GN has not tested Pure Rock Pro 3).</p>
+
+            <div class="bench-row">
+              <div class="bench-label">
+                <span><strong>Thermalright Phantom Spirit 120 SE</strong> (~&euro;39)</span>
+                <span class="num" style="color:var(--green-text);">~51&ndash;52&deg;C &Delta;T max (1&ndash;3&deg;C cooler than PA120)</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:74%;background:var(--green);"></div></div>
+            </div>
+
+            <div class="bench-row">
+              <div class="bench-label">
+                <span><strong>Thermalright Peerless Assassin 120 SE</strong> (~&euro;38)</span>
+                <span class="num" style="color:var(--accent-text);">~53&deg;C &Delta;T max &middot; ~56&deg;C &Delta;T @ 35 dBA</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:78%;background:var(--accent);"></div></div>
+            </div>
+
+            <div class="bench-row" style="margin-bottom:0.2rem;">
+              <div class="bench-label">
+                <span><strong>ARCTIC Freezer 36</strong> (~&euro;24)</span>
+                <span class="num" style="color:var(--purple-text);">~57&deg;C &Delta;T max (~39 dBA) &middot; ~59&deg;C &Delta;T @ 35 dBA</span>
+              </div>
+              <div class="bench-track" style="background:var(--surface);"><div class="bench-fill" style="width:85%;background:var(--purple);"></div></div>
+            </div>
+
+            <p style="margin:0.75rem 0 0;font-size:0.79rem;color:var(--muted);">Tom's Hardware also measured <strong>214&ndash;219W</strong> sustained noise-normalized dissipation on the <strong>Freezer 36</strong>&mdash;within ~3&deg;C of dual-towers at nearly half the price.</p>
+          </div>
         </div>
       </div>
 
