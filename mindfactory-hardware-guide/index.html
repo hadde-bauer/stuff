@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindfactory.de Budget Hardware Guide — CPU Coolers &amp; 16 GB DDR4 RAM</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-text: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-text: #047857;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-text: #b45309;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-text: #be123c;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-text: #6d28d9;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1a2336;
+        --text: #f1f5f9;
+        --text-soft: #cbd5e1;
+        --muted: #94a3b8;
+        --border: #1f2937;
+        --border-strong: #334155;
+        --accent: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --accent-text: #93c5fd;
+        --green: #34d399;
+        --green-soft: rgba(16, 185, 129, 0.14);
+        --green-text: #6ee7b7;
+        --amber: #fbbf24;
+        --amber-soft: rgba(245, 158, 11, 0.14);
+        --amber-text: #fcd34d;
+        --rose: #fb7185;
+        --rose-soft: rgba(244, 63, 94, 0.14);
+        --rose-text: #fda4af;
+        --purple: #a78bfa;
+        --purple-soft: rgba(139, 92, 246, 0.15);
+        --purple-text: #c4b5fd;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1a2336;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-text: #93c5fd;
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-text: #6ee7b7;
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-text: #fcd34d;
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-text: #fda4af;
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.15);
+      --purple-text: #c4b5fd;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Sticky Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+    .brand a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-soft);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 5rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 11%, var(--surface)), var(--surface) 60%, color-mix(in srgb, var(--green) 8%, var(--surface)));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .pill-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+    .pill.accent { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+    .pill.green { background: var(--green-soft); color: var(--green-text); border-color: transparent; }
+    .pill.amber { background: var(--amber-soft); color: var(--amber-text); border-color: transparent; }
+    .pill.rose { background: var(--rose-soft); color: var(--rose-text); border-color: transparent; }
+    .pill.purple { background: var(--purple-soft); color: var(--purple-text); border-color: transparent; }
+
+    .hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-soft);
+      max-width: 72ch;
+      font-size: 1.02rem;
+    }
+
+    /* Section Headers */
+    section { margin-top: 3rem; scroll-margin-top: 4.5rem; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.025em;
+    }
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .price-tag {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+      padding: 0.75rem;
+      background: var(--surface-2);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .spec-item span {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .spec-item strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .bullets {
+      margin: 0.4rem 0 1rem;
+      padding-left: 1.1rem;
+      color: var(--text-soft);
+      font-size: 0.91rem;
+    }
+    .bullets li { margin-bottom: 0.4rem; }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+    .btn-link:hover {
+      text-decoration: none;
+      filter: brightness(0.96);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 1.05rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 1.15rem;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+    .callout strong.title {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .callout.warn {
+      background: var(--amber-soft);
+      border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+    }
+    .callout.warn strong.title { color: var(--amber-text); }
+    .callout.info {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .callout.info strong.title { color: var(--accent-text); }
+    .callout.good {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 30%, transparent);
+    }
+    .callout.good strong.title { color: var(--green-text); }
+
+    /* Benchmark Bars */
+    .bench-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-top: 1.25rem;
+    }
+    .bench-row {
+      margin: 0.9rem 0;
+    }
+    .bench-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+      flex-wrap: wrap;
+    }
+    .bench-track {
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bench-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Interactive Combo Builder */
+    .combo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 820px) {
+      .combo-card { grid-template-columns: 1fr; }
+    }
+    .control-group { margin-bottom: 1rem; }
+    .control-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .summary-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-total {
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-strong);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .fitment-note {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Filter Tabs & Tables */
+    .filter-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      min-width: 720px;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-2);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight td {
+      background: color-mix(in srgb, var(--accent) 5%, transparent);
+    }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+    .stock {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .stock.in { background: var(--green-soft); color: var(--green-text); }
+    .stock.ext { background: var(--amber-soft); color: var(--amber-text); }
+    .stock.back { background: var(--rose-soft); color: var(--rose-text); }
+
+    /* Flowchart */
+    .flow-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-top: 1.25rem;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.85rem;
+    }
+    .flow-step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      font-size: 0.88rem;
+    }
+    .flow-step .if {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .flow-step .then {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="../">&larr; stuff</a>
+        <span>/</span>
+        <span>Mindfactory Hardware Guide</span>
+      </div>
+      <div class="nav-links">
+        <a href="#combo">Combo Calculator</a>
+        <a href="#coolers">CPU Coolers</a>
+        <a href="#ram">16 GB DDR4 RAM</a>
+        <a href="#checklist">Checklist</a>
+        <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="pill-row">
+        <span class="pill accent">Mindfactory.de</span>
+        <span class="pill green">December 2026</span>
+        <span class="pill">Gamers Nexus &middot; TechPowerUp &middot; Tom's Hardware &middot; ComputerBase</span>
+      </div>
+      <h1>Budget CPU Coolers &amp; 16 GB DDR4 RAM on Mindfactory</h1>
+      <p>Independent benchmark picks for the best air coolers under &euro;45 alongside a full price-to-speed breakdown of all 54 single-stick 16 GB DDR4 Desktop DIMMs listed on Mindfactory.de &mdash; including live Midnight-Shopping shipping math.</p>
+    </header>
+
+    <!-- Interactive Combo Calculator -->
+    <section id="combo">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Interactive Tool</div>
+          <h2>Cooler + RAM Combo &amp; Midnight-Shopping Estimator</h2>
+          <p class="section-sub">Mindfactory waives &euro;8.90 shipping on German orders &ge; &euro;150 placed between 00:00 and 06:00. Test combos below.</p>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div>
+          <div class="control-group">
+            <label for="coolerSelect">1. CPU Cooler</label>
+            <select id="coolerSelect">
+              <option value="f36" selected>ARCTIC Freezer 36 Black (~&euro;24.00 &middot; 159 mm &middot; Unrestricted RAM)</option>
+              <option value="prp3">be quiet! Pure Rock Pro 3 (~&euro;34.88 &middot; 155 mm &middot; Quiet Dual-Tower)</option>
+              <option value="pa120">Thermalright Peerless Assassin 120 SE (~&euro;37.89 &middot; 155 mm &middot; In Stock)</option>
+              <option value="ps120">Thermalright Phantom Spirit 120 SE (~&euro;38.85 &middot; 154 mm &middot; #1 Cooling)</option>
+              <option value="none">No CPU cooler (RAM only)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="ramSelect">2. 16 GB Single-Stick DDR4 RAM</label>
+            <select id="ramSelect">
+              <option value="afox">AFOX Gaming Black DDR4-3200 CL16 (&euro;119.00 &middot; Lagernd)</option>
+              <option value="aegis" selected>G.Skill Aegis DDR4-3200 CL16 (&euro;125.61 &middot; Lagernd &middot; Major Brand)</option>
+              <option value="inno3600">Innovation IT DDR4-3600 CL18 Heatspreader (&euro;126.28 &middot; Verf&uuml;gbar)</option>
+              <option value="viper">Patriot Viper Steel DDR4-3200 CL16 (&euro;127.87 &middot; Lagernd &middot; Metal Spreader)</option>
+              <option value="vulcan3600">TeamGroup T-Force Vulcan Z DDR4-3600 CL18 (&euro;144.44 &middot; Verf&uuml;gbar)</option>
+              <option value="none">No RAM (Cooler only)</option>
+            </select>
+          </div>
+          <div class="callout good" style="margin-top:0.5rem;">
+            <strong class="title">Pro Tip: Crossing the &euro;150 Free-Shipping Line</strong>
+            If your cart sits around &euro;143&ndash;&euro;149, upgrading to a slightly better cooler or major-brand RAM to cross &euro;150 during Midnight-Shopping (00:00&ndash;06:00) often makes the total <strong>cheaper</strong> than paying &euro;8.90 shipping!
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-line">
+            <span>Parts Subtotal (incl. 19% VAT)</span>
+            <strong id="outSubtotal">&euro;149.61</strong>
+          </div>
+          <div class="summary-line">
+            <span>Daytime Shipping (DHL/Hermes)</span>
+            <span>&euro;8.90</span>
+          </div>
+          <div class="summary-line">
+            <span>Midnight-Shopping (00:00&ndash;06:00)</span>
+            <strong id="outMidnightShip">&euro;8.90</strong>
+          </div>
+          <div class="summary-line summary-total">
+            <span>Best Possible Total</span>
+            <span id="outTotal">&euro;158.51</span>
+          </div>
+          <div id="outThresholdBadge"></div>
+          <div class="fitment-note" id="outFitment"></div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.25rem;" id="outLinks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 1: CPU Coolers -->
+    <section id="coolers">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Part 1 &middot; Air Cooling Under &euro;45</div>
+          <h2>Best Budget CPU Coolers on Mindfactory</h2>
+          <p class="section-sub">Evaluated across Mindfactory availability, German street pricing, and noise-normalized thermal testing.</p>
+        </div>
+        <a class="btn-link" href="https://www.mindfactory.de/Hardware/Kuehlung+Luft/CPU-Kuehler.html" target="_blank" rel="noopener">Browse Mindfactory Coolers &nearr;</a>
+      </div>
+
+      <div class="grid-3">
+        <!-- ARCTIC Freezer 36 -->
+        <article class="card featured">
+          <div class="pill-row" style="margin-bottom:0.65rem;">
+            <span class="pill green">Best True Budget</span>
+            <span class="pill">Lagernd</span>
+          </div>
+          <div class="card-header">
+            <h3>ARCTIC Freezer 36<br><span style="font-weight:500;font-size:0.86rem;color:var(--muted);">Standard / Black / CO</span></h3>
+            <div class="price-tag">~&euro;22&ndash;24</div>
+          </div>
+          <div class="spec-strip">
+            <div class="spec-item"><span>Design</span><strong>Single-Tower (2&times;120 mm)</strong></div>
+            <div class="spec-item"><span>Height</span><strong>159 mm</strong></div>
+            <div class="spec-item"><span>RAM Clearance</span><strong>Unrestricted</strong></div>
+            <div class="spec-item"><span>Warranty</span><strong>6 Years</strong></div>
+          </div>
+          <ul class="bullets">
+            <li><strong>Gamers Nexus (200W):</strong> ~57&deg;C &Delta;T at ~39 dBA max; ~59&deg;C &Delta;T at 35 dBA&mdash;within ~3&deg;C of dual-tower giants.</li>
+            <li><strong>Tom's Hardware:</strong> Sustains 214&ndash;219W noise-normalized on Intel.</li>
+            <li>Includes <strong>Intel LGA1700/1851 contact frame</strong>, MX-6 paste, and tool-free click-in push-pull fans.</li>
+            <li>Outperforms Fera 5, AK400, and Pure Rock 3 on value and thermal load.</li>
+          </ul>
+          <div class="card-footer">
+            <span style="color:var(--muted);">AM4/AM5 &middot; LGA1700/1851</span>
+            <a class="btn-link" href="https://www.mindfactory.de/product_info.php/ARCTIC-Freezer-36-schwarz-Tower-Kuehler_1527395.html" target="_blank" rel="noopener">Mindfactory Black &nearr;</a>
+          </div>
+        </article>
+
+        <!-- Thermalright Phantom Spirit / Peerless Assassin -->
+        <article class="card featured">
+          <div class="pill-row" style="margin-bottom:0.65rem;">
+            <span class="pill accent">Best Performance / &euro;</span>
+            <span class="pill">7 / 6 Heatpipes</span>
+          </div>
+          <div class="card-header">
+            <h3>Thermalright Phantom Spirit 120 SE<br><span style="font-weight:500;font-size:0.86rem;color:var(--muted);">or Peerless Assassin 120 SE</span></h3>
+            <div class="price-tag">~&euro;38&ndash;40</div>
+          </div>
+          <div class="spec-strip">
+            <div class="spec-item"><span>Design</span><strong>Dual-Tower (2&times;120 mm)</strong></div>
+            <div class="spec-item"><span>Height</span><strong>154 / 155 mm</strong></div>
+            <div class="spec-item"><span>RAM Clearance</span><strong>~35&ndash;42 mm (fan raises)</strong></div>
+            <div class="spec-item"><span>Base</span><strong>Nickel Copper</strong></div>
+          </div>
+          <ul class="bullets">
+            <li><strong>Gamers Nexus (200W):</strong> Peerless Assassin hits ~53&deg;C &Delta;T max and ~56&deg;C &Delta;T at 35 dBA&mdash;rivaling legacy &euro;90&ndash;110 coolers.</li>
+            <li><strong>Phantom Spirit 120 SE</strong> adds a 7th heatpipe for another <strong>1&ndash;3&deg;C lead</strong> at equal noise.</li>
+            <li>Buy Phantom Spirit if <code>Lagernd</code> around &euro;39; grab Peerless Assassin (~&euro;38, widely in stock) otherwise.</li>
+          </ul>
+          <div class="card-footer">
+            <span style="color:var(--muted);">AM4/AM5 &middot; LGA1700/1851</span>
+            <a class="btn-link" href="https://www.mindfactory.de/Hardware/Kuehlung+Luft/CPU-Kuehler.html" target="_blank" rel="noopener">Search Mindfactory &nearr;</a>
+          </div>
+        </article>
+
+        <!-- be quiet! Pure Rock Pro 3 -->
+        <article class="card">
+          <div class="pill-row" style="margin-bottom:0.65rem;">
+            <span class="pill purple">Best Quiet Dual-Tower</span>
+            <span class="pill green">Great DE Price</span>
+          </div>
+          <div class="card-header">
+            <h3>be quiet! Pure Rock Pro 3<br><span style="font-weight:500;font-size:0.86rem;color:var(--muted);">Standard / Black (LX ARGB ~&euro;45)</span></h3>
+            <div class="price-tag">~&euro;34.88</div>
+          </div>
+          <div class="spec-strip">
+            <div class="spec-item"><span>Design</span><strong>Dual-Tower (6 pipes)</strong></div>
+            <div class="spec-item"><span>Height</span><strong>155 mm</strong></div>
+            <div class="spec-item"><span>RAM Clearance</span><strong>Offset / Adjustable</strong></div>
+            <div class="spec-item"><span>Max Noise</span><strong>34.8 dBA (Pure Wings 3)</strong></div>
+          </div>
+          <ul class="bullets">
+            <li>Undercuts Thermalright's dual-towers by &euro;3&ndash;4 on Mindfactory (much better DE pricing than US MSRP).</li>
+            <li><strong>TechPowerUp / ComputerBase:</strong> Matches Dark Rock 5; trails Thermalright by ~2&deg;C peak, but wins on smooth, whine-free acoustics.</li>
+            <li>Includes dedicated <strong>AM5 offset mount</strong> for Ryzen hotspot alignment.</li>
+          </ul>
+          <div class="card-footer">
+            <span style="color:var(--muted);">AM4/AM5 &middot; LGA1700/1851</span>
+            <a class="btn-link" href="https://www.mindfactory.de/Hardware/Kuehlung+Luft/CPU-Kuehler.html" target="_blank" rel="noopener">Search Mindfactory &nearr;</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Callout: Freezer 36 vs 36-S -->
+      <div class="callout warn">
+        <strong class="title">Watch Out: ARCTIC Freezer 36 (~&euro;22&ndash;24) vs. Freezer 36-S (~&euro;20&ndash;21)</strong>
+        Mindfactory also stocks the slightly cheaper <strong>Freezer 36-S</strong>, a cost-reduced single-fan model using one high-RPM P12 Pro fan (up to 3,000 RPM). Spend the extra &euro;2&ndash;3 on the standard dual-fan <strong>Freezer 36</strong> for much quieter out-of-the-box acoustics.
+      </div>
+
+      <!-- Benchmark Visual Snapshot -->
+      <div class="bench-box">
+        <h3 style="margin-bottom:0.2rem;">Benchmark Snapshot: 200W Load (Lower &Delta;T Over Ambient = Better)</h3>
+        <p style="margin:0 0 1rem;color:var(--muted);font-size:0.86rem;">Reference figures from Gamers Nexus 200W standardized testing + Tom's Hardware / Igor's Lab delta between PA120 SE and PS120 SE.</p>
+
+        <div class="bench-row">
+          <div class="bench-label">
+            <span><strong>Thermalright Phantom Spirit 120 SE</strong> (7 heatpipes, ~&euro;39)</span>
+            <span class="num" style="color:var(--green-text);">~51&ndash;52&deg;C &Delta;T max (1&ndash;3&deg;C cooler than PA120 SE)</span>
+          </div>
+          <div class="bench-track"><div class="bench-fill" style="width:74%;background:var(--green);"></div></div>
+        </div>
+
+        <div class="bench-row">
+          <div class="bench-label">
+            <span><strong>Thermalright Peerless Assassin 120 SE</strong> (6 heatpipes, ~&euro;38)</span>
+            <span class="num" style="color:var(--accent-text);">~53&deg;C &Delta;T max &middot; ~56&deg;C &Delta;T @ 35 dBA</span>
+          </div>
+          <div class="bench-track"><div class="bench-fill" style="width:78%;background:var(--accent);"></div></div>
+        </div>
+
+        <div class="bench-row">
+          <div class="bench-label">
+            <span><strong>ARCTIC Freezer 36</strong> (Single-tower push-pull, ~&euro;24)</span>
+            <span class="num" style="color:var(--purple-text);">~57&deg;C &Delta;T max (~39 dBA) &middot; ~59&deg;C &Delta;T @ 35 dBA</span>
+          </div>
+          <div class="bench-track"><div class="bench-fill" style="width:84%;background:var(--purple);"></div></div>
+        </div>
+      </div>
+
+      <!-- Decision Guide -->
+      <div class="flow-wrap">
+        <h3 style="margin-bottom:0.2rem;">Which Cooler Should You Pick?</h3>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <div class="if">65W&ndash;150W CPU or Tall RGB RAM</div>
+            <div class="then">ARCTIC Freezer 36 (~&euro;22&ndash;24)</div>
+            <div style="color:var(--muted);">Ryzen 5, 7800X3D/9800X3D, Core i5. Confirm 159 mm case height.</div>
+          </div>
+          <div class="flow-step">
+            <div class="if">Hotter CPU &middot; Max Cooling / &euro;</div>
+            <div class="then">Phantom Spirit 120 SE (~&euro;39)</div>
+            <div style="color:var(--muted);">Ryzen 7/9, Intel i7/i9. Compact 154 mm height.</div>
+          </div>
+          <div class="flow-step">
+            <div class="if">PS120 SE Backordered?</div>
+            <div class="then">Peerless Assassin 120 SE (~&euro;38)</div>
+            <div style="color:var(--muted);">Widely in stock on Mindfactory; within 1&ndash;2&deg;C of Phantom Spirit.</div>
+          </div>
+          <div class="flow-step">
+            <div class="if">Prioritize Smooth Fan Acoustics</div>
+            <div class="then">be quiet! Pure Rock Pro 3 (~&euro;35)</div>
+            <div style="color:var(--muted);">Dual Pure Wings 3 fans, 155 mm, AM5 offset, cheaper than Thermalright on MF.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Cooler Table -->
+      <div style="margin-top:1.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.65rem;">
+          <h3 style="margin:0;">All Mindfactory Budget Coolers Compared</h3>
+          <div class="filter-bar" id="coolerFilters" style="margin:0;">
+            <button class="filter-btn active" data-filter="all" type="button">All (12)</button>
+            <button class="filter-btn" data-filter="single" type="button">Single-Tower</button>
+            <button class="filter-btn" data-filter="dual" type="button">Dual-Tower</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="coolerTable">
+            <thead>
+              <tr>
+                <th>Cooler</th>
+                <th>Type</th>
+                <th>Pipes / Fans</th>
+                <th>Approx. MF Price</th>
+                <th>Height</th>
+                <th>RAM Clearance</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight" data-type="single">
+                <td><strong><a href="https://www.mindfactory.de/product_info.php/ARCTIC-Freezer-36-schwarz-Tower-Kuehler_1527395.html" target="_blank" rel="noopener">ARCTIC Freezer 36</a></strong></td>
+                <td>Single-tower</td>
+                <td>4 / 2&times;120 mm</td>
+                <td class="num">~&euro;22&ndash;24</td>
+                <td class="num">159 mm</td>
+                <td>Unrestricted</td>
+                <td><strong>Top budget pick</strong> (contact frame + 6 yr warranty)</td>
+              </tr>
+              <tr data-type="single">
+                <td>ARCTIC Freezer 36-S</td>
+                <td>Single-tower</td>
+                <td>4 / 1&times;120 mm Pro</td>
+                <td class="num">~&euro;20&ndash;21</td>
+                <td class="num">159 mm</td>
+                <td>Unrestricted</td>
+                <td>Cost-cut 1-fan version; louder near max RPM</td>
+              </tr>
+              <tr data-type="single">
+                <td>be quiet! Pure Rock 3 Black</td>
+                <td>Single-tower</td>
+                <td>4 / 1&times;120 mm</td>
+                <td class="num">~&euro;23.89</td>
+                <td class="num">154 mm</td>
+                <td>High</td>
+                <td>Very quiet; trails Freezer 36 under load</td>
+              </tr>
+              <tr data-type="single">
+                <td>Thermalright Assassin Spirit 120 EVO</td>
+                <td>Single-tower</td>
+                <td>4 / 1&times;120 mm ARGB</td>
+                <td class="num">~&euro;20&ndash;25</td>
+                <td class="num">156 mm</td>
+                <td>High</td>
+                <td>Strong raw cooling; louder fan at high RPM</td>
+              </tr>
+              <tr data-type="single">
+                <td>Endorfy Spartan 5 / 5 Max</td>
+                <td>Single-tower</td>
+                <td>2 or 4 / 1&times;120 mm</td>
+                <td class="num">~&euro;13&ndash;19</td>
+                <td class="num">146 mm</td>
+                <td>High</td>
+                <td>Ultra-budget 65W CPUs only</td>
+              </tr>
+              <tr data-type="single">
+                <td>Endorfy Fera 5</td>
+                <td>Single-tower</td>
+                <td>4 / 1&times;120 mm</td>
+                <td class="num">~&euro;25&ndash;28</td>
+                <td class="num">155 mm</td>
+                <td>High</td>
+                <td>Quiet Fluctus fan; Freezer 36 beats value</td>
+              </tr>
+              <tr data-type="single">
+                <td>DeepCool AG400 / AK400</td>
+                <td>Single-tower</td>
+                <td>4 / 1&times;120 mm</td>
+                <td class="num">~&euro;22&ndash;31</td>
+                <td class="num">150&ndash;155 mm</td>
+                <td>High</td>
+                <td>Solid, but Freezer 36 adds 2 fans + contact frame</td>
+              </tr>
+              <tr data-type="single">
+                <td>Endorfy Fortis 5</td>
+                <td>Large single</td>
+                <td>6 / 1&times;140 mm</td>
+                <td class="num">~&euro;37&ndash;44</td>
+                <td class="num">159 mm</td>
+                <td>High</td>
+                <td>Very quiet; trails dual-towers by 3&ndash;6&deg;C+ at high load</td>
+              </tr>
+              <tr class="highlight" data-type="dual">
+                <td><strong>be quiet! Pure Rock Pro 3</strong></td>
+                <td>Dual-tower</td>
+                <td>6 / 2&times;120 mm</td>
+                <td class="num">~&euro;34.88</td>
+                <td class="num">155 mm</td>
+                <td>Offset / adjustable</td>
+                <td><strong>Best quiet dual-tower under &euro;35</strong></td>
+              </tr>
+              <tr class="highlight" data-type="dual">
+                <td><strong>Thermalright Peerless Assassin 120 SE</strong></td>
+                <td>Dual-tower</td>
+                <td>6 / 2&times;120 mm</td>
+                <td class="num">~&euro;38&ndash;40</td>
+                <td class="num">155 mm</td>
+                <td>~35&ndash;42 mm (fan raises)</td>
+                <td><strong>Elite cooling / &euro;</strong>; reliable Mindfactory stock</td>
+              </tr>
+              <tr class="highlight" data-type="dual">
+                <td><strong>Thermalright Phantom Spirit 120 SE</strong></td>
+                <td>Dual-tower</td>
+                <td>7 / 2&times;120 mm</td>
+                <td class="num">~&euro;39</td>
+                <td class="num">154 mm</td>
+                <td>~35&ndash;42 mm (fan raises)</td>
+                <td><strong>#1 raw cooling / &euro;</strong> (beats PA120 by 1&ndash;3&deg;C)</td>
+              </tr>
+              <tr data-type="dual">
+                <td>DeepCool AG620 / G2</td>
+                <td>Dual-tower</td>
+                <td>6 / 2&times;120 mm</td>
+                <td class="num">~&euro;40&ndash;42</td>
+                <td class="num">157 mm</td>
+                <td>~43 mm (fan raises)</td>
+                <td>Trades with PA120 SE; costs slightly more</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: 16 GB Single-Stick DDR4 RAM -->
+    <section id="ram">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Part 2 &middot; 16 GB Desktop 288-Pin DIMMs</div>
+          <h2>Best 16 GB Single-Stick DDR4 RAM on Mindfactory</h2>
+          <p class="section-sub">Scanned across all <strong>54</strong> single-stick 16 GB DDR4 listings on Mindfactory (prices incl. 19% VAT, excl. shipping).</p>
+        </div>
+        <a class="btn-link" href="https://www.mindfactory.de/Hardware/Arbeitsspeicher+(RAM)/DDR4+Module.html" target="_blank" rel="noopener">Browse Mindfactory DDR4 &nearr;</a>
+      </div>
+
+      <div class="grid-2">
+        <article class="card featured">
+          <div class="pill-row" style="margin-bottom:0.55rem;">
+            <span class="pill green">Best Budget Speed / Price</span>
+            <span class="stock in">Lagernd</span>
+          </div>
+          <div class="card-header">
+            <h3>AFOX Gaming Black DDR4-3200 CL16</h3>
+            <div class="price-tag">&euro;119.00</div>
+          </div>
+          <p style="margin:0 0 0.75rem;color:var(--text-soft);font-size:0.92rem;">Hits the <strong>10.00 ns</strong> first-word latency sweet spot for the exact same price as slower JEDEC CL22 sticks&mdash;and ships directly from Mindfactory's warehouse.</p>
+          <div class="card-footer">
+            <span style="color:var(--muted);">3200 MT/s &middot; CL16 &middot; 10.00 ns</span>
+            <a class="btn-link" href="https://www.mindfactory.de/product_info.php/16GB-AFOX-Gaming-Black-DDR4-3200-DIMM-CL16-Single_1667674.html" target="_blank" rel="noopener">View on Mindfactory &nearr;</a>
+          </div>
+        </article>
+
+        <article class="card featured">
+          <div class="pill-row" style="margin-bottom:0.55rem;">
+            <span class="pill accent">Best Raw Speed / &euro;</span>
+            <span class="stock ext">Verf&uuml;gbar</span>
+          </div>
+          <div class="card-header">
+            <h3>Innovation IT DDR4-3600 CL18 (Heatspreader)</h3>
+            <div class="price-tag">&euro;126.28</div>
+          </div>
+          <p style="margin:0 0 0.75rem;color:var(--text-soft);font-size:0.92rem;">Fastest transfer rate (<strong>3600 MT/s</strong>, +12.5% bandwidth over 3200 at 10.00 ns latency) for just &euro;7.28 more than the cheapest 3200 CL16. Trade-off: budget brand &amp; external warehouse.</p>
+          <div class="card-footer">
+            <span style="color:var(--muted);">3600 MT/s &middot; CL18 &middot; 10.00 ns</span>
+            <a class="btn-link" href="https://www.mindfactory.de/product_info.php/16GB--1x-16GB--Innovation-IT-3600-CL18-1-35V-mit-Heatspreader--CL18-22-_1596837.html" target="_blank" rel="noopener">View on Mindfactory &nearr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pill-row" style="margin-bottom:0.55rem;">
+            <span class="pill green">Best Major-Brand Value</span>
+            <span class="stock in">Lagernd</span>
+          </div>
+          <div class="card-header">
+            <h3>G.Skill Aegis / Patriot Viper Steel (3200 CL16)</h3>
+            <div class="price-tag">&euro;125.61 / &euro;127.87</div>
+          </div>
+          <p style="margin:0 0 0.75rem;color:var(--text-soft);font-size:0.92rem;"><strong>G.Skill Aegis</strong> (&euro;125.61, &gt;7,020 sold) is ultra low-profile (no metal spreader). Pick <strong>Patriot Viper Steel</strong> (&euro;127.87) if you prefer an aluminum heatspreader.</p>
+          <div class="card-footer">
+            <a class="btn-link" href="https://www.mindfactory.de/product_info.php/16GB-G-Skill-Aegis-DDR4-3200-DIMM-CL16-Single_1332126.html" target="_blank" rel="noopener">G.Skill Aegis &nearr;</a>
+            <a class="btn-link" href="https://www.mindfactory.de/product_info.php/16GB-Patriot-Viper-Steel-DDR4-3200-DIMM-CL16-Single_1565504.html" target="_blank" rel="noopener">Patriot Viper Steel &nearr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="pill-row" style="margin-bottom:0.55rem;">
+            <span class="pill purple">Best Major-Brand 3600 MT/s</span>
+            <span class="stock ext">Verf&uuml;gbar</span>
+          </div>
+          <div class="card-header">
+            <h3>TeamGroup T-Force Vulcan Z DDR4-3600 CL18</h3>
+            <div class="price-tag">&euro;144.44</div>
+          </div>
+          <p style="margin:0 0 0.75rem;color:var(--text-soft);font-size:0.92rem;">Cheapest major-brand 3600 MT/s single stick with a compact low-profile aluminum heatspreader and 10.00 ns first-word latency.</p>
+          <div class="card-footer">
+            <span style="color:var(--muted);">3600 MT/s &middot; CL18 &middot; 10.00 ns</span>
+            <a class="btn-link" href="https://www.mindfactory.de/product_info.php/16GB-TeamGroup-T-Force-Vulcan-Z-grau-DDR4-3600-DIMM-CL18-Single_1384785.html" target="_blank" rel="noopener">View on Mindfactory &nearr;</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full RAM Comparison Table -->
+      <div style="margin-top:1.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.65rem;">
+          <div>
+            <h3 style="margin:0;">Comparison Table (Key 16 GB Single-Stick DDR4 DIMMs)</h3>
+            <p style="margin:0.15rem 0 0;font-size:0.83rem;color:var(--muted);">1st-word latency = <code>CL &times; 2000 / MT/s</code> (lower is better). <code>Lagernd</code> = Mindfactory warehouse; <code>Verf&uuml;gbar</code> = external supplier.</p>
+          </div>
+          <div class="filter-bar" id="ramFilters" style="margin:0;">
+            <button class="filter-btn active" data-filter="all" type="button">All (13)</button>
+            <button class="filter-btn" data-filter="lagernd" type="button">Lagernd Only</button>
+            <button class="filter-btn" data-filter="3200" type="button">3200 MT/s</button>
+            <button class="filter-btn" data-filter="3600" type="button">3600 MT/s</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="ramTable">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Speed</th>
+                <th>Latency</th>
+                <th>1st-Word</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-stock="verfuegbar" data-speed="2666">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-Innovation-IT-DDR4-2666-DIMM-CL19-Single_1415254.html" target="_blank" rel="noopener">Innovation IT DDR4-2666 Single</a></td>
+                <td class="num">2666</td>
+                <td class="num">CL19</td>
+                <td class="num">14.25 ns</td>
+                <td class="num">&euro;114.83</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td>Cheapest overall, not worth saving &euro;4</td>
+              </tr>
+              <tr class="highlight" data-stock="lagernd" data-speed="3200">
+                <td><strong><a href="https://www.mindfactory.de/product_info.php/16GB-AFOX-Gaming-Black-DDR4-3200-DIMM-CL16-Single_1667674.html" target="_blank" rel="noopener">AFOX Gaming Black DDR4-3200</a></strong></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;119.00</td>
+                <td><span class="stock in">Lagernd</span></td>
+                <td><strong>Best budget speed/price (in stock)</strong></td>
+              </tr>
+              <tr data-stock="lagernd" data-speed="3200">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-AFOX-DDR4-3200-DIMM-CL22-Single_1565293.html" target="_blank" rel="noopener">AFOX DDR4-3200 Single</a></td>
+                <td class="num">3200</td>
+                <td class="num">CL22</td>
+                <td class="num">13.75 ns</td>
+                <td class="num">&euro;119.00</td>
+                <td><span class="stock in">Lagernd</span></td>
+                <td>Only if your board lacks XMP (JEDEC 1.2V)</td>
+              </tr>
+              <tr data-stock="verfuegbar" data-speed="3200">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-Innovation-IT-DDR4-3200-DIMM-CL16-Single_1446871.html" target="_blank" rel="noopener">Innovation IT DDR4-3200 Single</a></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;121.94</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td>Slightly pricier than AFOX &amp; not <code>Lagernd</code></td>
+              </tr>
+              <tr class="highlight" data-stock="lagernd" data-speed="3200">
+                <td><strong><a href="https://www.mindfactory.de/product_info.php/16GB-G-Skill-Aegis-DDR4-3200-DIMM-CL16-Single_1332126.html" target="_blank" rel="noopener">G.Skill Aegis DDR4-3200</a></strong></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;125.61</td>
+                <td><span class="stock in">Lagernd</span></td>
+                <td><strong>Best major-brand value (no metal spreader)</strong></td>
+              </tr>
+              <tr class="highlight" data-stock="verfuegbar" data-speed="3600">
+                <td><strong><a href="https://www.mindfactory.de/product_info.php/16GB--1x-16GB--Innovation-IT-3600-CL18-1-35V-mit-Heatspreader--CL18-22-_1596837.html" target="_blank" rel="noopener">Innovation IT DDR4-3600 (Heatspreader)</a></strong></td>
+                <td class="num">3600</td>
+                <td class="num">CL18</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;126.28</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td><strong>Best raw speed/price (3600 MT/s)</strong></td>
+              </tr>
+              <tr class="highlight" data-stock="lagernd" data-speed="3200">
+                <td><strong><a href="https://www.mindfactory.de/product_info.php/16GB-Patriot-Viper-Steel-DDR4-3200-DIMM-CL16-Single_1565504.html" target="_blank" rel="noopener">Patriot Viper Steel DDR4-3200</a></strong></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;127.87</td>
+                <td><span class="stock in">Lagernd</span></td>
+                <td><strong>Best major brand + heatspreader</strong></td>
+              </tr>
+              <tr data-stock="bestellt" data-speed="3200">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-TeamGroup-T-Force-Vulcan-Z-grau-DDR4-3200-DIMM-CL16-Single_1390354.html" target="_blank" rel="noopener">TeamGroup T-Force Vulcan Z 3200</a></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;131.19</td>
+                <td><span class="stock back">Bestellt</span></td>
+                <td>Backordered; Patriot is cheaper &amp; in stock</td>
+              </tr>
+              <tr data-stock="verfuegbar" data-speed="3200">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-G-Skill-RipJaws-V-schwarz-DDR4-3200-DIMM-CL16-Single_1017413.html" target="_blank" rel="noopener">G.Skill RipJaws V DDR4-3200</a></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;140.89</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td>Overpriced vs. Aegis / Patriot</td>
+              </tr>
+              <tr class="highlight" data-stock="verfuegbar" data-speed="3600">
+                <td><strong><a href="https://www.mindfactory.de/product_info.php/16GB-TeamGroup-T-Force-Vulcan-Z-grau-DDR4-3600-DIMM-CL18-Single_1384785.html" target="_blank" rel="noopener">TeamGroup T-Force Vulcan Z 3600</a></strong></td>
+                <td class="num">3600</td>
+                <td class="num">CL18</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;144.44</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td><strong>Cheapest major-brand 3600 MT/s</strong></td>
+              </tr>
+              <tr data-stock="verfuegbar" data-speed="3200">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-Corsair-Vengeance-LPX-schwarz-DDR4-3200-DIMM-CL16-Single_1517397.html" target="_blank" rel="noopener">Corsair Vengeance LPX DDR4-3200</a></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;157.40</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td>Brand premium</td>
+              </tr>
+              <tr data-stock="lagernd" data-speed="3200">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-Kingston-FURY-Beast-DDR4-3200-DIMM-CL16-Single_1419442.html" target="_blank" rel="noopener">Kingston FURY Beast DDR4-3200</a></td>
+                <td class="num">3200</td>
+                <td class="num">CL16</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;179.89</td>
+                <td><span class="stock in">Lagernd</span></td>
+                <td>Poor value</td>
+              </tr>
+              <tr data-stock="verfuegbar" data-speed="3600">
+                <td><a href="https://www.mindfactory.de/product_info.php/16GB-Kingston-FURY-Beast-DDR4-3600-DIMM-CL18-Single_1420238.html" target="_blank" rel="noopener">Kingston FURY Beast DDR4-3600</a></td>
+                <td class="num">3600</td>
+                <td class="num">CL18</td>
+                <td class="num">10.00 ns</td>
+                <td class="num">&euro;212.30</td>
+                <td><span class="stock ext">Verf&uuml;gbar</span></td>
+                <td>Poor value</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong class="title">Important RAM Buying Notes</strong>
+          <ul class="bullets" style="margin:0.35rem 0 0;">
+            <li><strong>XMP / DOCP vs. Locked OEM Motherboards:</strong> CL16 (3200) and CL18 (3600) kits require enabling XMP/DOCP in BIOS. On locked OEM prebuilt boards (HP/Dell/Lenovo) without XMP, a JEDEC 1.2V <strong>DDR4-3200 CL22</strong> stick (e.g., AFOX at &euro;119.00) runs faster out of the box.</li>
+            <li><strong>Single-Channel vs. Dual-Channel:</strong> If you aren't pairing with an existing 16 GB module, Mindfactory sells <strong>2&times; 8 GB dual-channel kits</strong> starting at <strong>&euro;129.00</strong> (<code>Lagernd</code>, G.Skill Aegis 3200 CL16 Dual Kit), offering substantially higher memory bandwidth than a single stick.</li>
+            <li><strong>Form Factor:</strong> All sticks listed are <strong>Desktop 288-pin DIMMs</strong> (not laptop SO-DIMMs).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 3: Checklist -->
+    <section id="checklist">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Part 3 &middot; Before You Order</div>
+          <h2>Fitment &amp; Checkout Checklist</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Case Cooler Clearance</h3>
+          <p style="margin:0;color:var(--text-soft);font-size:0.91rem;">Verify your PC case's maximum CPU cooler height spec: at least <strong>159 mm</strong> for the ARCTIC Freezer 36, or <strong>154&ndash;155 mm</strong> (+ extra margin if raising the front fan for tall RAM) for dual-tower coolers.</p>
+        </div>
+        <div class="card">
+          <h3>2. RAM &times; Cooler Clearance</h3>
+          <p style="margin:0;color:var(--text-soft);font-size:0.91rem;">Low-profile sticks (<strong>G.Skill Aegis</strong>, <strong>Vulcan Z</strong>, <strong>Vengeance LPX</strong>) sit flush under dual-tower fans. Taller spreaders (like <strong>Patriot Viper Steel</strong>) clear the <strong>Freezer 36</strong> completely or need the dual-tower front fan slid up a few mm.</p>
+        </div>
+        <div class="card">
+          <h3>3. Socket &amp; Midnight-Shopping</h3>
+          <p style="margin:0;color:var(--text-soft);font-size:0.91rem;">All top coolers support <strong>AM4 / AM5 / LGA1700 / LGA1851</strong> (DDR4 applies to AM4 and DDR4 LGA1700 boards). Order between <strong>00:00 and 06:00</strong> at <strong>&ge; &euro;150</strong> inside Germany to save &euro;8.90 shipping.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Compiled December 2026 &middot; Prices &amp; stock on Mindfactory.de fluctuate daily.</span>
+      <a href="../">&larr; Back to all artifacts</a>
+    </footer>
+  </main>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("stuff-theme");
+    if (savedTheme) root.setAttribute("data-theme", savedTheme);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const darkPreferred = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const current = root.getAttribute("data-theme") || (darkPreferred ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("stuff-theme", next);
+    });
+
+    // Cooler table filter
+    document.querySelectorAll("#coolerFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#coolerFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#coolerTable tbody tr").forEach(tr => {
+          tr.style.display = (f === "all" || tr.dataset.type === f) ? "" : "none";
+        });
+      });
+    });
+
+    // RAM table filter
+    document.querySelectorAll("#ramFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ramFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#ramTable tbody tr").forEach(tr => {
+          const show = f === "all" ||
+            (f === "lagernd" && tr.dataset.stock === "lagernd") ||
+            (f === tr.dataset.speed);
+          tr.style.display = show ? "" : "none";
+        });
+      });
+    });
+
+    // Interactive Combo Calculator
+    const COOLERS = {
+      f36:   { name: "ARCTIC Freezer 36 Black", price: 24.00, height: 159, dual: false, url: "https://www.mindfactory.de/product_info.php/ARCTIC-Freezer-36-schwarz-Tower-Kuehler_1527395.html" },
+      prp3:  { name: "be quiet! Pure Rock Pro 3", price: 34.88, height: 155, dual: true,  url: "https://www.mindfactory.de/Hardware/Kuehlung+Luft/CPU-Kuehler.html" },
+      pa120: { name: "Thermalright Peerless Assassin 120 SE", price: 37.89, height: 155, dual: true, url: "https://www.mindfactory.de/Hardware/Kuehlung+Luft/CPU-Kuehler.html" },
+      ps120: { name: "Thermalright Phantom Spirit 120 SE", price: 38.85, height: 154, dual: true, url: "https://www.mindfactory.de/Hardware/Kuehlung+Luft/CPU-Kuehler.html" },
+      none:  { name: null, price: 0, height: 0, dual: false, url: null }
+    };
+
+    const RAMS = {
+      afox:       { name: "AFOX Gaming Black 3200 CL16", price: 119.00, tall: false, url: "https://www.mindfactory.de/product_info.php/16GB-AFOX-Gaming-Black-DDR4-3200-DIMM-CL16-Single_1667674.html" },
+      aegis:      { name: "G.Skill Aegis 3200 CL16", price: 125.61, tall: false, url: "https://www.mindfactory.de/product_info.php/16GB-G-Skill-Aegis-DDR4-3200-DIMM-CL16-Single_1332126.html" },
+      inno3600:   { name: "Innovation IT 3600 CL18", price: 126.28, tall: false, url: "https://www.mindfactory.de/product_info.php/16GB--1x-16GB--Innovation-IT-3600-CL18-1-35V-mit-Heatspreader--CL18-22-_1596837.html" },
+      viper:      { name: "Patriot Viper Steel 3200 CL16", price: 127.87, tall: true,  url: "https://www.mindfactory.de/product_info.php/16GB-Patriot-Viper-Steel-DDR4-3200-DIMM-CL16-Single_1565504.html" },
+      vulcan3600: { name: "TeamGroup Vulcan Z 3600 CL18", price: 144.44, tall: false, url: "https://www.mindfactory.de/product_info.php/16GB-TeamGroup-T-Force-Vulcan-Z-grau-DDR4-3600-DIMM-CL18-Single_1384785.html" },
+      none:       { name: null, price: 0, tall: false, url: null }
+    };
+
+    function fmt(v) { return "\u20ac" + v.toFixed(2); }
+
+    function updateCombo() {
+      const c = COOLERS[document.getElementById("coolerSelect").value];
+      const r = RAMS[document.getElementById("ramSelect").value];
+      const sub = c.price + r.price;
+      const freeMidnight = sub >= 150;
+      const midShip = sub === 0 ? 0 : (freeMidnight ? 0 : 8.90);
+      const bestTotal = sub + midShip;
+
+      document.getElementById("outSubtotal").textContent = fmt(sub);
+      document.getElementById("outMidnightShip").textContent = sub === 0 ? "\u20ac0.00" : (freeMidnight ? "\u20ac0.00 (FREE)" : "\u20ac8.90");
+      document.getElementById("outTotal").textContent = fmt(bestTotal);
+
+      const badgeEl = document.getElementById("outThresholdBadge");
+      if (sub === 0) {
+        badgeEl.innerHTML = `<span class="pill">Select at least one component</span>`;
+      } else if (freeMidnight) {
+        badgeEl.innerHTML = `<span class="pill green">Qualifies for FREE Midnight-Shopping (00:00&ndash;06:00) &mdash; saves &euro;8.90!</span>`;
+      } else {
+        const gap = (150 - sub).toFixed(2);
+        badgeEl.innerHTML = `<span class="pill amber">&euro;${gap} short of &euro;150 free Midnight-Shopping threshold</span>`;
+      }
+
+      const fitEl = document.getElementById("outFitment");
+      if (!c.name && !r.name) {
+        fitEl.textContent = "Pick a cooler and/or RAM module to check clearance.";
+      } else if (c.name && !r.name) {
+        fitEl.innerHTML = `<strong>Fitment:</strong> Requires at least <strong>${c.height} mm</strong> case cooler clearance.`;
+      } else if (!c.name && r.name) {
+        fitEl.innerHTML = `<strong>RAM Note:</strong> Desktop 288-pin DDR4 DIMM. Remember to enable XMP/DOCP in BIOS for rated speed.`;
+      } else if (!c.dual) {
+        fitEl.innerHTML = `<strong>Fitment:</strong> Great match! <strong>${c.name}</strong> has unrestricted RAM clearance (zero conflict with ${r.name}). Confirm case supports <strong>${c.height} mm</strong> cooler height.`;
+      } else if (r.tall) {
+        fitEl.innerHTML = `<strong>Fitment:</strong> <strong>${r.name}</strong> has a taller aluminum heatspreader &mdash; you may need to slide the front 120 mm fan on <strong>${c.name}</strong> upward a few mm (verify ~${c.height + 6} mm+ case clearance).`;
+      } else {
+        fitEl.innerHTML = `<strong>Fitment:</strong> Clean match! Low-profile <strong>${r.name}</strong> clears the front fan of <strong>${c.name}</strong> easily. Confirm case supports at least <strong>${c.height} mm</strong>.`;
+      }
+
+      const linksEl = document.getElementById("outLinks");
+      linksEl.innerHTML = "";
+      if (c.url) {
+        linksEl.innerHTML += `<a class="btn-link" href="${c.url}" target="_blank" rel="noopener">Cooler on Mindfactory &nearr;</a>`;
+      }
+      if (r.url) {
+        linksEl.innerHTML += `<a class="btn-link" href="${r.url}" target="_blank" rel="noopener">RAM on Mindfactory &nearr;</a>`;
+      }
+    }
+
+    document.getElementById("coolerSelect").addEventListener("change", updateCombo);
+    document.getElementById("ramSelect").addEventListener("change", updateCombo);
+    updateCombo();
+  </script>
+</body>
+</html>
